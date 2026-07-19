@@ -1,5 +1,5 @@
 import { useCallback, useContext, useEffect, useState } from "react";
-import { ClientGameLibrary, ClientParty } from "../types/types";
+import { ClientGameLibrary, ClientParty, ExternalGame } from "../types/types";
 import { logEvent } from "./analytics";
 import { io } from "socket.io-client";
 import { RocketcrabDexie } from "./dexie";
@@ -161,6 +161,11 @@ export const useRocketcrabClientSocket = ({
         ],
     );
 
+    const onStartExternalGame = useCallback((externalGame: ExternalGame) => {
+        socket.emit(SocketEvent.START_EXTERNAL_GAME, externalGame);
+        logEvent("party-externalGame", externalGame.name);
+    }, []);
+
     const onExitGame = useCallback(() => {
         socket.emit(SocketEvent.GAME_EXIT);
     }, []);
@@ -236,6 +241,7 @@ export const useRocketcrabClientSocket = ({
         onNameEntry,
         onSelectGame,
         onStartGame,
+        onStartExternalGame,
         onExitGame,
         onHostGameLoaded,
         showReconnecting,
@@ -283,6 +289,7 @@ type UseRocketcrabClientSocketReturn = {
     onNameEntry: (enteredName: string) => void;
     onSelectGame: (gameId: string) => void;
     onStartGame: (gameId?: string) => void;
+    onStartExternalGame: (externalGame: ExternalGame) => void;
     onExitGame: () => void;
     onHostGameLoaded: () => void;
     showReconnecting: boolean;

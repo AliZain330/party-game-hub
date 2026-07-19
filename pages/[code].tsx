@@ -6,6 +6,7 @@ import PageLayout from "../components/layout/PageLayout";
 import PartyScreen from "../components/party/PartyScreen";
 import NameEntry from "../components/party/NameEntry";
 import GameLayout from "../components/layout/GameLayout";
+import ExternalGameScreen from "../components/external/ExternalGameScreen";
 
 import { ClientGameLibrary, ClientParty } from "../types/types";
 import { parseCookies } from "nookies";
@@ -31,6 +32,7 @@ export const Code = ({
         onNameEntry,
         onSelectGame,
         onStartGame,
+        onStartExternalGame,
         onExitGame,
         onHostGameLoaded,
         showReconnecting,
@@ -67,10 +69,31 @@ export const Code = ({
         [setDeemphasize],
     );
 
+    const externalGame = partyState?.gameState?.externalGame;
+
     const showLoading = status === "loading";
     const showNameEntry = !showLoading && !me?.name;
     //const showParty = !showLoading && !showNameEntry && status === "party";
-    const showGame = !showLoading && !showNameEntry && status === "ingame";
+    const showExternalGame =
+        !showLoading && !showNameEntry && status === "ingame" && !!externalGame;
+    const showGame =
+        !showLoading && !showNameEntry && status === "ingame" && !externalGame;
+
+    if (showExternalGame) {
+        return (
+            <PageLayout
+                path={code as string}
+                reconnecting={showReconnecting}
+                mode={mode}
+            >
+                <ExternalGameScreen
+                    externalGame={externalGame}
+                    isHost={!!me?.isHost}
+                    onExitGame={onExitGame}
+                />
+            </PageLayout>
+        );
+    }
 
     if (showGame) {
         return (
@@ -112,6 +135,7 @@ export const Code = ({
                     gameLibrary={gameLibrary}
                     onSelectGame={onSelectGame}
                     onStartGame={onStartGame}
+                    onStartExternalGame={onStartExternalGame}
                     resetName={() => onNameEntry("")}
                     onInOutParty={onInOutParty}
                     onSendChat={onSendChat}

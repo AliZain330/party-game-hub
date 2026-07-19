@@ -126,6 +126,17 @@ export type GameState = {
     status: GameStatus;
     error?: string;
     connectedGame?: ConnectedGame;
+    externalGame?: ExternalGame;
+};
+
+// a game launched manually by the host that is not part of the game
+// library. players get a "Game Ready" screen with a link (and room code,
+// if any) instead of an iframe.
+export type ExternalGame = {
+    name: string;
+    url: string;
+    roomUrl?: string;
+    roomCode?: string;
 };
 
 export type JoinPartyResponse = {

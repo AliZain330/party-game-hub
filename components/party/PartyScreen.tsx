@@ -16,6 +16,8 @@ import { useIsAlreadyPWA } from "../../utils/useIsAlreadyPWA";
 import { RocketcrabMode } from "../../types/enums";
 import { ModalContext } from "../../pages/_app";
 import ShareButtons from "./ShareButtons";
+import ExternalGameForm from "../external/ExternalGameForm";
+import { ExternalGame } from "../../types/types";
 
 const PartyScreen = ({
     partyState,
@@ -23,6 +25,7 @@ const PartyScreen = ({
     thisPlayer,
     onSelectGame,
     onStartGame,
+    onStartExternalGame,
     resetName,
     onInOutParty,
     onSendChat,
@@ -53,10 +56,16 @@ const PartyScreen = ({
 
     const [gameSelectorVisible, setGameSelectorVisible] = useState(false);
     const [gameInfoVisible, setGameInfoVisible] = useState(false);
+    const [externalFormVisible, setExternalFormVisible] = useState(false);
 
     const showGameSelector = (visibility) => () => {
         onInOutParty(visibility);
         setGameSelectorVisible(visibility);
+    };
+
+    const showExternalForm = (visibility: boolean) => () => {
+        onInOutParty(visibility);
+        setExternalFormVisible(visibility);
     };
 
     const showGameInfo = (visibility) => () => {
@@ -101,6 +110,18 @@ const PartyScreen = ({
                 onSuggestGame={(gameName) => {
                     onSendChat(`I want to play ${gameName}!`);
                 }}
+            />
+        );
+    }
+
+    if (externalFormVisible) {
+        return (
+            <ExternalGameForm
+                onLaunch={(externalGame: ExternalGame) => {
+                    showExternalForm(false)();
+                    onStartExternalGame(externalGame);
+                }}
+                onCancel={showExternalForm(false)}
             />
         );
     }
@@ -175,6 +196,13 @@ const PartyScreen = ({
                     Start Game
                 </PrimaryButton>
             </div>
+            {isHost && (
+                <div className="flex justify-center">
+                    <PrimaryButton onClick={showExternalForm(true)} size="sm">
+                        🔗 Launch External Game
+                    </PrimaryButton>
+                </div>
+            )}
             <Spacer y={1.5} />
             {orderedCards}
             {!isAlreadyPWA && !createdAsPublic && !isHost && !isKidsMode && (
@@ -271,6 +299,7 @@ type PartyScreenProps = {
     clearUnreadMsgCount: () => void;
     onSelectGame: (gameId: string) => void;
     onStartGame: () => void;
+    onStartExternalGame: (externalGame: ExternalGame) => void;
     resetName: () => void;
     onInOutParty: (outOfParty: boolean) => void;
     onSendChat: (message: string) => void;

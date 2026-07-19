@@ -29,6 +29,7 @@ export enum SocketEvent {
     CHAT_MESSAGE = "CHAT_MESSAGE",
     KICK_PLAYER = "KICK_PLAYER",
     SET_IS_PUBLIC = "SET_IS_PUBLIC",
+    START_EXTERNAL_GAME = "START_EXTERNAL_GAME",
 }
 
 export enum RocketcrabMode {
