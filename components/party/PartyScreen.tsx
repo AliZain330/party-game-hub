@@ -91,6 +91,7 @@ const PartyScreen = ({
                 instructions: selectedGame.instructions,
                 needsRoomUrl: selectedGame.needsRoomUrl,
                 needsRoomCode: selectedGame.needsRoomCode,
+                roomUrlTemplate: selectedGame.roomUrlTemplate,
             })();
         } else {
             onStartGame();

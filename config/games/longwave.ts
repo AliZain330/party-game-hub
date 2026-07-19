@@ -16,7 +16,7 @@ const game: ServerGame = {
         "Wavelength is a social guessing game where two teams compete to read each other's minds. It’s a thrilling experience of TALKING and THINKING and HIGH FIVING that anyone can play—but it also has some of that deep word game sorcery, like Codenames, where your decisions feel tense, strategic, meaningful. ",
     displayUrlText: "longwave.web.app",
     displayUrlHref: "https://longwave.web.app/",
-    category: ["easy"],
+    category: ["words", "easy"],
     players: "2-12+",
     showOn: [RocketcrabMode.MAIN],
     guideUrl: "https://www.ultraboardgames.com/wavelength/game-rules.php",

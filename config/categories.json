@@ -30,6 +30,30 @@
         "backgroundColor": "FireBrick"
     },
     {
+        "id": "deduction",
+        "name": "🕵️ Deduction",
+        "color": "white",
+        "backgroundColor": "#4a148c"
+    },
+    {
+        "id": "words",
+        "name": "🔤 Words",
+        "color": "white",
+        "backgroundColor": "#1565c0"
+    },
+    {
+        "id": "social",
+        "name": "🎉 Social",
+        "color": "white",
+        "backgroundColor": "#c2185b"
+    },
+    {
+        "id": "trivia",
+        "name": "🧠 Trivia",
+        "color": "white",
+        "backgroundColor": "#00695c"
+    },
+    {
         "id": "drawing",
         "name": "✏️ Drawing",
         "color": "black",

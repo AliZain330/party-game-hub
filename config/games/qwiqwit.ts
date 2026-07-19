@@ -12,7 +12,7 @@ const game: ServerGame = {
     displayUrlHref: "https://www.qwiqwit.com/",
     donationUrlText: "Buy the developers a coffee!",
     donationUrlHref: "https://www.buymeacoffee.com/qwiqwit",
-    category: ["easy"],
+    category: ["social", "easy"],
     players: "3-25",
     showOn: [RocketcrabMode.MAIN],
     pictures: [

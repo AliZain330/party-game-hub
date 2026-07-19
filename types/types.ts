@@ -95,6 +95,9 @@ export type ClientGame = {
     gameUrl?: string; // site players open, for non-integrated games
     needsRoomUrl?: boolean; // host must paste a room link (DIRECT_LINK)
     needsRoomCode?: boolean; // host must enter a room code (ROOM_CODE)
+    // if set, a direct join link is built from the room code the host
+    // entered, e.g. "https://jklm.fun/{code}" — players get one-tap join
+    roomUrlTemplate?: string;
     instructions?: string; // host setup instructions
 
     // capability/audit metadata, shown in the game detail screen
