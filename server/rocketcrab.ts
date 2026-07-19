@@ -211,7 +211,11 @@ export const addPlayer = (
 
     setName(name, player, playerList);
 
-    if (isFirstPlayer) {
+    // a reconnecting player (one reusing a previousId) should not claim
+    // ideal host just because they returned first to a party that was
+    // recreated by reconnectToParty; the restored idealHostId must win so
+    // the original host gets host back when they return.
+    if (isFirstPlayer && !usePreviousId) {
         party.idealHostId = id;
     }
 
