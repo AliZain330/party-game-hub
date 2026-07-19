@@ -16,6 +16,7 @@ import Connecting from "./Connecting";
 import { ChatBox } from "../chat/ChatBox";
 import { logEvent } from "../../utils/analytics";
 import { filterClean, MODE_MAP } from "../../utils/utils";
+import { isExternalGame } from "../../utils/gameIntegration";
 import { differenceInMilliseconds } from "date-fns";
 import GameDetail from "../detail/GameDetail";
 import { RocketcrabMode } from "../../types/enums";
@@ -32,6 +33,7 @@ const GameLayout = ({
     partyState,
     onExitGame,
     onStartGame,
+    onSelectGame,
     onHostGameLoaded,
     onSendChat,
     gameLibrary,
@@ -368,19 +370,38 @@ const GameLayout = ({
                         onSelectGame={(gameId: string, gameName: string) => {
                             if (!isHost) return;
 
+                            const targetGame = gameLibrary.gameList.find(
+                                ({ id }) => id === gameId,
+                            );
+                            const targetIsExternal = isExternalGame(targetGame);
+
                             fireModal({
                                 title: "Switch to " + gameName + "?",
                                 text:
                                     "Your current session in " +
                                     thisGame.name +
-                                    " will be lost!",
+                                    " will be lost!" +
+                                    (targetIsExternal
+                                        ? " You'll go back to the party to set up " +
+                                          gameName +
+                                          "."
+                                        : ""),
                                 showCancelButton: true,
                                 confirmButtonText: "Switch!",
                                 icon: "warning",
 
                                 onClose: ({ isConfirmed }) => {
-                                    if (isConfirmed) {
-                                        setShowMenu(false);
+                                    if (!isConfirmed) return;
+
+                                    setShowMenu(false);
+
+                                    // external games need host setup in the
+                                    // lobby; they can't be started directly
+                                    if (targetIsExternal) {
+                                        onSelectGame(gameId);
+                                        onExitGame();
+                                        igLogEvent("switchGameExternal");
+                                    } else {
                                         onStartGame(gameId);
                                         igLogEvent("switchGame");
                                     }
@@ -523,6 +544,7 @@ type GameLayoutProps = {
     partyState: ClientParty;
     onExitGame: () => void;
     onStartGame: (gameId?: string) => void;
+    onSelectGame: (gameId: string) => void;
     onHostGameLoaded: () => void;
     onSendChat: (message: string) => void;
     gameLibrary: ClientGameLibrary;

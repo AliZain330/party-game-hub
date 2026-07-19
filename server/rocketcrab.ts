@@ -331,6 +331,11 @@ export const startGame = async (
     const game: ServerGame = findGameById(selectedGameId);
 
     if (!game) return;
+
+    // external-launcher games (direct link / room code / manual) have no
+    // connectToGame; they are started via START_EXTERNAL_GAME instead
+    if (typeof game.connectToGame !== "function") return;
+
     if (game.minPlayers && playerList.length < game.minPlayers) return;
     if (game.maxPlayers && playerList.length > game.maxPlayers) return;
 

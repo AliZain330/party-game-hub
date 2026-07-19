@@ -7,7 +7,7 @@ import {
     ClientGameLibrary,
     GameCategory,
 } from "../types/types";
-import { RocketcrabMode } from "../types/enums";
+import { GameStatusFlag, RocketcrabMode } from "../types/enums";
 
 import CATEGORIES_RAW from "./categories.json";
 const CATEGORIES: Array<GameCategory> = CATEGORIES_RAW;
@@ -60,7 +60,9 @@ export const getClientGameLibrary = (
     mode: RocketcrabMode,
 ): ClientGameLibrary => {
     const gameList = CLIENT_GAME_LIST.filter(
-        ({ showOn }) => mode === RocketcrabMode.ALL || showOn?.includes(mode),
+        ({ showOn, status }) =>
+            (mode === RocketcrabMode.ALL || showOn?.includes(mode)) &&
+            status !== GameStatusFlag.UNAVAILABLE,
     );
 
     const categoriesOfThisGameList = gameList

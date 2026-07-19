@@ -700,6 +700,20 @@ describe("server/rocketcrab.ts", () => {
         expect(partyList.length).toBe(0);
     });
 
+    it("startGame ignores games without connectToGame (external games)", async () => {
+        // lk-coolgame in the mocked library has no connectToGame
+        const mockParty = generateMockParty({
+            selectedGameId: "lk-coolgame",
+            playerList: generateMockPlayerList(2),
+        });
+        const rocketcrab = generateMocketCrab({ partyList: [mockParty] });
+
+        await startGame(mockParty, rocketcrab);
+
+        expect(mockParty.status).toBe(PartyStatus.party);
+        expect(mockParty.gameState.connectedGame).toBeUndefined();
+    });
+
     it("startExternalGame works with all fields", () => {
         const mockParty = generateMockParty({});
 
