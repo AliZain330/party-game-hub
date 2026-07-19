@@ -4,6 +4,7 @@ import {
     Player,
     ServerGame,
     ClientParty,
+    ExternalGame,
     FinderState,
     FINDER_ACTIVE_MS,
     MAX_CHATS_OVERALL,
@@ -369,12 +370,56 @@ export const startGame = async (
     sendStateToAll(party, rocketcrab);
 };
 
+export const startExternalGame = (
+    externalGame: ExternalGame,
+    party: Party,
+): boolean => {
+    const { name, url, roomUrl, roomCode } = externalGame || {};
+
+    const isValid =
+        typeof name === "string" &&
+        name.trim().length > 0 &&
+        name.trim().length <= 50 &&
+        isValidHttpUrl(url) &&
+        (!roomUrl || isValidHttpUrl(roomUrl)) &&
+        (!roomCode ||
+            (typeof roomCode === "string" && roomCode.trim().length <= 32));
+
+    if (!isValid) return false;
+
+    party.status = PartyStatus.ingame;
+    party.gameState = {
+        // there is no host iframe to wait for, so go straight to inprogress
+        status: GameStatus.inprogress,
+        externalGame: {
+            name: name.trim(),
+            url,
+            ...(roomUrl ? { roomUrl } : {}),
+            ...(roomCode?.trim() ? { roomCode: roomCode.trim() } : {}),
+        },
+    };
+
+    return true;
+};
+
+const isValidHttpUrl = (value: unknown): boolean => {
+    if (typeof value !== "string") return false;
+
+    try {
+        const { protocol } = new URL(value);
+        return protocol === "http:" || protocol === "https:";
+    } catch {
+        return false;
+    }
+};
+
 export const exitGame = (party: Party): void => {
     party.status = PartyStatus.party;
 
     const { gameState } = party;
     gameState.status = GameStatus.loading;
     delete gameState.connectedGame;
+    delete gameState.externalGame;
     delete gameState.error;
 };
 

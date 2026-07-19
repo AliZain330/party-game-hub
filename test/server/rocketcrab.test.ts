@@ -9,6 +9,7 @@ import {
     setGame,
     setName,
     startGame,
+    startExternalGame,
     exitGame,
     getPartyByCode,
     getPartyByUuid,
@@ -21,6 +22,7 @@ import {
     Party,
     GameState,
     Player,
+    ExternalGame,
     ServerGameLibrary,
     ServerGame,
     RocketCrab,
@@ -696,6 +698,99 @@ describe("server/rocketcrab.ts", () => {
 
         expect(newParty).toBeUndefined();
         expect(partyList.length).toBe(0);
+    });
+
+    it("startExternalGame works with all fields", () => {
+        const mockParty = generateMockParty({});
+
+        const result = startExternalGame(
+            {
+                name: "  Cool Game  ",
+                url: "https://coolgame.com",
+                roomUrl: "https://coolgame.com/room/abcd",
+                roomCode: "abcd",
+            },
+            mockParty,
+        );
+
+        expect(result).toBe(true);
+        expect(mockParty.status).toBe(PartyStatus.ingame);
+        expect(mockParty.gameState.status).toBe(GameStatus.inprogress);
+        expect(mockParty.gameState.externalGame).toStrictEqual({
+            name: "Cool Game",
+            url: "https://coolgame.com",
+            roomUrl: "https://coolgame.com/room/abcd",
+            roomCode: "abcd",
+        });
+    });
+
+    it("startExternalGame works with only name and url", () => {
+        const mockParty = generateMockParty({});
+
+        const result = startExternalGame(
+            { name: "Cool Game", url: "http://coolgame.com" },
+            mockParty,
+        );
+
+        expect(result).toBe(true);
+        expect(mockParty.gameState.externalGame).toStrictEqual({
+            name: "Cool Game",
+            url: "http://coolgame.com",
+        });
+    });
+
+    it.each([
+        ["missing name", { url: "https://coolgame.com" }],
+        ["blank name", { name: "   ", url: "https://coolgame.com" }],
+        ["missing url", { name: "Cool Game" }],
+        ["non-http url", { name: "Cool Game", url: "ftp://coolgame.com" }],
+        ["invalid url", { name: "Cool Game", url: "not a url" }],
+        [
+            "invalid roomUrl",
+            {
+                name: "Cool Game",
+                url: "https://coolgame.com",
+                roomUrl: "javascript:alert(1)",
+            },
+        ],
+        [
+            "name too long",
+            { name: "x".repeat(51), url: "https://coolgame.com" },
+        ],
+        [
+            "roomCode too long",
+            {
+                name: "Cool Game",
+                url: "https://coolgame.com",
+                roomCode: "x".repeat(33),
+            },
+        ],
+        ["no info at all", undefined],
+    ])("startExternalGame rejects %s", (_, externalGame) => {
+        const mockParty = generateMockParty({});
+
+        const result = startExternalGame(
+            externalGame as ExternalGame,
+            mockParty,
+        );
+
+        expect(result).toBe(false);
+        expect(mockParty.status).toBe(PartyStatus.party);
+        expect(mockParty.gameState.externalGame).toBeUndefined();
+    });
+
+    it("exitGame clears an external game", () => {
+        const mockParty = generateMockParty({});
+        startExternalGame(
+            { name: "Cool Game", url: "https://coolgame.com" },
+            mockParty,
+        );
+
+        exitGame(mockParty);
+
+        expect(mockParty.status).toBe(PartyStatus.party);
+        expect(mockParty.gameState.status).toBe(GameStatus.loading);
+        expect(mockParty.gameState.externalGame).toBeUndefined();
     });
 });
 

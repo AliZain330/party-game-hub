@@ -6,6 +6,7 @@ import {
     setName,
     setGame,
     startGame,
+    startExternalGame,
     exitGame,
     getPartyByCode,
     reconnectToParty,
@@ -91,6 +92,14 @@ const attachPartyListenersToPlayer = (
 
         startGame(party, rocketcrab);
         // startGame does its own sendStateToAlls
+    });
+
+    socket.on(SocketEvent.START_EXTERNAL_GAME, (externalGame) => {
+        if (!player.isHost) return;
+
+        if (startExternalGame(externalGame, party)) {
+            sendStateToAll(party, rocketcrab, { enableFinderCheck: true });
+        }
     });
 
     socket.on(SocketEvent.GAME_EXIT, () => {
