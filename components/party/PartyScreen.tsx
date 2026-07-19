@@ -151,7 +151,7 @@ const PartyScreen = ({
 
     return (
         <div className="flex flex-col justify-center space-y-4">
-            <ShareButtons />
+            <ShareButtons code={partyState.code} />
             <PartyStatus
                 selectedGame={selectedGame}
                 host={host}
