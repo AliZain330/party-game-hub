@@ -9,6 +9,7 @@ import attachSocketHandlers from "./socket";
 import { initCron, initRocketCrab } from "./rocketcrab";
 
 const port = process.env.PORT || 3000;
+const host = "0.0.0.0";
 const dev = process.env.NODE_ENV !== "production";
 
 const nextApp = next({ dev });
@@ -29,9 +30,15 @@ const nextHandler = nextApp.getRequestHandler();
     attachSocketHandlers(io, rocketCrab);
     initCron(rocketCrab);
 
+    // Managed hosts use this to confirm the long-lived HTTP/Socket.IO process
+    // is ready to receive traffic.
+    app.get("/healthz", (_req, res) => {
+        res.status(200).json({ status: "ok" });
+    });
+
     app.use((req, res) => nextHandler(req, res));
 
-    await http.listen(port);
+    await http.listen({ port, host });
 
-    console.log(`> Ready on http://localhost:${port}`); // eslint-disable-line no-console
+    console.log(`> Ready on http://${host}:${port}`); // eslint-disable-line no-console
 })();
