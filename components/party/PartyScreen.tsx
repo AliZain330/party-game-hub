@@ -137,6 +137,7 @@ const PartyScreen = ({
                 onDone={showGameSelector(false)}
                 backToLabel="party"
                 isHost={isHost}
+                playerCount={playerList.length}
                 onSuggestGame={(gameName) => {
                     onSendChat(`I want to play ${gameName}!`);
                 }}

@@ -18,6 +18,7 @@ const game: ServerGame = {
     displayUrlHref: "https://longwave.web.app/",
     category: ["words", "easy"],
     players: "2-12+",
+    featured: true,
     showOn: [RocketcrabMode.MAIN],
     guideUrl: "https://www.ultraboardgames.com/wavelength/game-rules.php",
     pictures: [

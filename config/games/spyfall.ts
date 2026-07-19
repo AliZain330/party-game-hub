@@ -33,6 +33,7 @@ const game: ServerGame = {
     guideId: "spyfall",
     category: ["deduction", "medium"],
     players: "4+",
+    featured: true,
     showOn: [RocketcrabMode.MAIN],
     minPlayers: 1,
     maxPlayers: Infinity,

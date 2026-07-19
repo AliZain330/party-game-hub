@@ -14,5 +14,5 @@ export const INTEGRATION_LABELS: Record<GameIntegration, string> = {
     [GameIntegration.INTEGRATED]: "Instant",
     [GameIntegration.DIRECT_LINK]: "1 Tap",
     [GameIntegration.ROOM_CODE]: "Room Code",
-    [GameIntegration.MANUAL]: "Manual Setup",
+    [GameIntegration.MANUAL]: "Host Setup",
 };

@@ -12,6 +12,12 @@
         "backgroundColor": "#999"
     },
     {
+        "id": "favorites",
+        "name": "❤️ Favourites",
+        "color": "white",
+        "backgroundColor": "#b71c1c"
+    },
+    {
         "id": "easy",
         "name": "🟢 Very simple",
         "color": "white",
@@ -64,6 +70,12 @@
         "name": "✍️ Writing",
         "color": "black",
         "backgroundColor": "Turquoise"
+    },
+    {
+        "id": "other",
+        "name": "🎲 Other",
+        "color": "white",
+        "backgroundColor": "#616161"
     },
     {
         "id": "netgamesio",

@@ -13,8 +13,10 @@ const gameTemplate = (
         guideUrl,
         guideId,
         pictures,
+        featured,
     }: Partial<ServerGame>,
 ): ServerGame => ({
+    ...(featured ? { featured } : {}),
     id: "netgamesio-" + urlId,
     name: name,
     author: "Luke Tsekouras",
@@ -53,6 +55,7 @@ const games: Array<ServerGame> = [
         },
         category: ["netgamesio", "deduction", "medium"],
         players: "5-10",
+        featured: true,
         showOn: [RocketcrabMode.MAIN],
         guideUrl: "https://www.ultraboardgames.com/avalon/game-rules.php",
         pictures: [
@@ -74,7 +77,7 @@ const games: Array<ServerGame> = [
             link: "https://www.zmangames.com/en/games/love-letter/",
             bggId: 129622,
         },
-        category: ["netgamesio", "medium"],
+        category: ["netgamesio", "other", "medium"],
         players: "2-4",
         showOn: [RocketcrabMode.MAIN],
         pictures: [
@@ -169,6 +172,7 @@ const games: Array<ServerGame> = [
         },
         category: ["netgamesio", "deduction", "medium"],
         players: "3-18",
+        featured: true,
         showOn: [RocketcrabMode.MAIN],
         guideUrl:
             "https://www.ultraboardgames.com/one-night-ultimate-werewolf/game-rules.php",

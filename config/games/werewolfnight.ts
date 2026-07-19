@@ -30,6 +30,7 @@ const game: ServerGame = {
     ],
     category: ["deduction", "hard"],
     players: "5-16",
+    featured: true,
     showOn: [RocketcrabMode.MAIN],
     minPlayers: 5,
     maxPlayers: 16,

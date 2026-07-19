@@ -13,6 +13,7 @@ const GameSelector = ({
     onSuggestGame,
     backToLabel,
     isHost,
+    playerCount,
 }: GameSelectorProps): JSX.Element => {
     const [viewingGameId, setViewingGameId] = useState("");
     const viewingGame = gameLibrary.gameList.find(
@@ -51,6 +52,7 @@ const GameSelector = ({
                     backToLabel={backToLabel}
                     setViewingGameId={setViewingGameId}
                     libraryState={libraryState}
+                    playerCount={playerCount}
                 />
             )}
             {viewingGameId && (
@@ -85,6 +87,7 @@ type GameSelectorProps = {
     onSuggestGame?: (gameName: string) => void;
     backToLabel: string;
     isHost: boolean;
+    playerCount?: number;
 };
 
 export default GameSelector;

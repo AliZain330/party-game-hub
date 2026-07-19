@@ -71,7 +71,8 @@ export const getClientGameLibrary = (
     const categories = CATEGORIES.filter(
         ({ id }) =>
             categoriesOfThisGameList.find((categoryId) => id === categoryId) ||
-            id === "recent", // always include the recent category
+            id === "recent" || // always include recent and favourites
+            id === "favorites",
     );
 
     return {

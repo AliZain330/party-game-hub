@@ -19,6 +19,7 @@ const game: ServerGame = {
     displayUrlHref: "https://garticphone.com/",
     category: ["drawing", "easy"],
     players: "2-30",
+    featured: true,
     showOn: [RocketcrabMode.MAIN, RocketcrabMode.KIDS],
     minPlayers: 2,
     integration: GameIntegration.DIRECT_LINK,
