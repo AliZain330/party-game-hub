@@ -1,4 +1,10 @@
-import { PartyStatus, GameStatus, RocketcrabMode } from "./enums";
+import {
+    PartyStatus,
+    GameStatus,
+    GameIntegration,
+    GameStatusFlag,
+    RocketcrabMode,
+} from "./enums";
 import WebSocket from "ws";
 import { Dispatch, SetStateAction } from "react";
 import type { Socket } from "socket.io";
@@ -81,6 +87,24 @@ export type ClientGame = {
     minPlayers?: number;
     maxPlayers?: number;
     renameParams?: Record<string, string>;
+
+    // capability model. omitted integration means INTEGRATED (the classic
+    // connectToGame flow); other levels launch via the external launcher.
+    integration?: GameIntegration;
+    status?: GameStatusFlag; // omitted means available
+    gameUrl?: string; // site players open, for non-integrated games
+    needsRoomUrl?: boolean; // host must paste a room link (DIRECT_LINK)
+    needsRoomCode?: boolean; // host must enter a room code (ROOM_CODE)
+    instructions?: string; // host setup instructions
+
+    // capability/audit metadata, shown in the game detail screen
+    mobileFriendly?: boolean;
+    freeToPlay?: boolean;
+    requiresAccount?: boolean;
+    supportsAutomaticRoomCreation?: boolean;
+    supportsPlayerName?: boolean;
+    supportsHostDetection?: boolean;
+    supportsIframe?: boolean;
 };
 
 export type BasedOn = {
@@ -91,7 +115,8 @@ export type BasedOn = {
 };
 
 export type ServerGame = ClientGame & {
-    connectToGame: () => Promise<ConnectedGame>;
+    // only INTEGRATED games have one; external-launcher games don't
+    connectToGame?: () => Promise<ConnectedGame>;
 };
 
 export type ConnectedGame = {

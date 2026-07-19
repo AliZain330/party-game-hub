@@ -101,6 +101,7 @@ export const Code = ({
                 partyState={partyState}
                 onExitGame={onExitGame}
                 onStartGame={onStartGame}
+                onSelectGame={onSelectGame}
                 onHostGameLoaded={onHostGameLoaded}
                 onSendChat={onSendChat}
                 gameLibrary={gameLibrary}

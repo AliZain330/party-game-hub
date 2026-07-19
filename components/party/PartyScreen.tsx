@@ -16,8 +16,11 @@ import { useIsAlreadyPWA } from "../../utils/useIsAlreadyPWA";
 import { RocketcrabMode } from "../../types/enums";
 import { ModalContext } from "../../pages/_app";
 import ShareButtons from "./ShareButtons";
-import ExternalGameForm from "../external/ExternalGameForm";
+import ExternalGameForm, {
+    ExternalGamePreset,
+} from "../external/ExternalGameForm";
 import { ExternalGame } from "../../types/types";
+import { isExternalGame } from "../../utils/gameIntegration";
 
 const PartyScreen = ({
     partyState,
@@ -57,15 +60,41 @@ const PartyScreen = ({
     const [gameSelectorVisible, setGameSelectorVisible] = useState(false);
     const [gameInfoVisible, setGameInfoVisible] = useState(false);
     const [externalFormVisible, setExternalFormVisible] = useState(false);
+    const [externalPreset, setExternalPreset] = useState<
+        ExternalGamePreset | undefined
+    >();
 
     const showGameSelector = (visibility) => () => {
         onInOutParty(visibility);
         setGameSelectorVisible(visibility);
     };
 
-    const showExternalForm = (visibility: boolean) => () => {
-        onInOutParty(visibility);
-        setExternalFormVisible(visibility);
+    const showExternalForm =
+        (visibility: boolean, preset?: ExternalGamePreset) => () => {
+            onInOutParty(visibility);
+            setExternalPreset(visibility ? preset : undefined);
+            setExternalFormVisible(visibility);
+        };
+
+    // external-launcher games are "started" by prefilling the launch form
+    // with everything from the game config; the host only adds the room
+    // link/code the game needs
+    const selectedIsExternal = isExternalGame(selectedGame);
+
+    const startSelectedGame = () => {
+        if (!selectedGame) return;
+
+        if (selectedIsExternal) {
+            showExternalForm(true, {
+                name: selectedGame.name,
+                url: selectedGame.gameUrl ?? selectedGame.displayUrlHref,
+                instructions: selectedGame.instructions,
+                needsRoomUrl: selectedGame.needsRoomUrl,
+                needsRoomCode: selectedGame.needsRoomCode,
+            })();
+        } else {
+            onStartGame();
+        }
     };
 
     const showGameInfo = (visibility) => () => {
@@ -117,6 +146,7 @@ const PartyScreen = ({
     if (externalFormVisible) {
         return (
             <ExternalGameForm
+                preset={externalPreset}
                 onLaunch={(externalGame: ExternalGame) => {
                     showExternalForm(false)();
                     onStartExternalGame(externalGame);
@@ -188,12 +218,12 @@ const PartyScreen = ({
                 </PrimaryButton>
                 <PrimaryButton
                     disabled={!selectedGameId || !isHost}
-                    onClick={() => onStartGame()}
+                    onClick={startSelectedGame}
                     size="lg"
                     color={!selectedGameId || !isHost ? "default" : "success"}
                     variant="shadow"
                 >
-                    Start Game
+                    {selectedIsExternal ? "Set Up Game" : "Start Game"}
                 </PrimaryButton>
             </div>
             {isHost && (
