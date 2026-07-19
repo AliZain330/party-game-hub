@@ -9,6 +9,10 @@ const game: ServerGame = {
     id: "horsepaste",
     name: "Codenames",
     author: "Jack Bowens",
+    integrationCredit: {
+        name: "Ali Zain",
+        link: "https://github.com/AliZain330",
+    },
     basedOn: {
         game: "Codenames",
         author: "Vlaada Chvátil",

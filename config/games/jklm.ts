@@ -8,6 +8,10 @@ const gameTemplate = (
     partial: Partial<ServerGame> & { id: string; name: string },
 ): ServerGame => ({
     author: "Sparklin Labs",
+    integrationCredit: {
+        name: "Ali Zain",
+        link: "https://github.com/AliZain330",
+    },
     displayUrlText: "jklm.fun",
     displayUrlHref: "https://jklm.fun/",
     showOn: [RocketcrabMode.MAIN],

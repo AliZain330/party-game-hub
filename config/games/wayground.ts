@@ -8,6 +8,10 @@ const game: ServerGame = {
     id: "wayground",
     name: "Wayground Trivia (Quizizz)",
     author: "Wayground",
+    integrationCredit: {
+        name: "Ali Zain",
+        link: "https://github.com/AliZain330",
+    },
     description: `Kahoot-style live trivia with a much friendlier free
         tier (30 players). Pick any ready-made quiz — movies, sports,
         general knowledge — or build your own custom family quiz. Players

@@ -71,6 +71,7 @@ export type ClientGame = {
     id: string;
     name: string;
     author?: string;
+    integrationCredit?: IntegrationCredit;
     basedOn?: BasedOn;
     description?: string;
     displayUrlText: string;
@@ -116,6 +117,12 @@ export type BasedOn = {
     author?: string;
     link?: string;
     bggId?: number;
+};
+
+export type IntegrationCredit = {
+    name: string;
+    link?: string;
+    improved?: boolean;
 };
 
 export type ServerGame = ClientGame & {

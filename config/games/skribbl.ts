@@ -5,6 +5,10 @@ const game: ServerGame = {
     id: "skribbl",
     name: "skribbl.io",
     author: "ticedev",
+    integrationCredit: {
+        name: "Ali Zain",
+        link: "https://github.com/AliZain330",
+    },
     description: `Free multiplayer drawing and guessing pictionary. Each
         round one player draws a word while everyone else races to guess
         it. Supports private rooms with custom words, up to 20 players,

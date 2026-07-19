@@ -8,6 +8,10 @@ const game: ServerGame = {
     id: "garticphone",
     name: "Gartic Phone",
     author: "Onrizon",
+    integrationCredit: {
+        name: "Ali Zain",
+        link: "https://github.com/AliZain330",
+    },
     description: `The telephone game with drawings! Everyone writes a
         weird sentence, then you take turns drawing other people's
         sentences and describing other people's drawings. The results are
