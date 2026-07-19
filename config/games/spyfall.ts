@@ -31,7 +31,7 @@ const game: ServerGame = {
     donationUrlText: "Buy Tanner a taco!",
     donationUrlHref: "https://www.buymeacoffee.com/tannerkrewson",
     guideId: "spyfall",
-    category: ["medium"],
+    category: ["deduction", "medium"],
     players: "4+",
     showOn: [RocketcrabMode.MAIN],
     minPlayers: 1,

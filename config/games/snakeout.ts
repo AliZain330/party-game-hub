@@ -23,7 +23,7 @@ const game: ServerGame = {
     displayUrlHref: "https://snakeout.tannerkrewson.com/",
     donationUrlText: "Buy Tanner a taco!",
     donationUrlHref: "https://www.buymeacoffee.com/tannerkrewson",
-    category: ["medium"],
+    category: ["deduction", "medium"],
     players: "5-10",
     showOn: [RocketcrabMode.MAIN],
     guideUrl: "https://snakeout.tannerkrewson.com/how-to-play",

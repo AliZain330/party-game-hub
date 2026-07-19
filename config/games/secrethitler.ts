@@ -24,7 +24,7 @@ const game: ServerGame = {
         "https://i.imgur.com/dZ0J1GS.jpg",
         "https://i.imgur.com/W6T40Ot.jpg",
     ],
-    category: ["hard"],
+    category: ["deduction", "hard"],
     players: "5-10",
     showOn: [RocketcrabMode.MAIN],
     minPlayers: 5,

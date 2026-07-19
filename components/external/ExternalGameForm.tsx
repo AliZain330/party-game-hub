@@ -16,6 +16,7 @@ export type ExternalGamePreset = {
     instructions?: string;
     needsRoomUrl?: boolean;
     needsRoomCode?: boolean;
+    roomUrlTemplate?: string;
 };
 
 const ExternalGameForm = ({
@@ -48,11 +49,27 @@ const ExternalGameForm = ({
     const onLaunchClick = () => {
         if (!canLaunch) return;
 
+        const code = roomCode.trim();
+
+        // build a direct join link from the room code when the game has a
+        // predictable room URL, so players get one-tap join AND the code
+        const templatedRoomUrl =
+            !roomUrl.trim() && code && preset?.roomUrlTemplate
+                ? preset.roomUrlTemplate.replace(
+                      "{code}",
+                      encodeURIComponent(code),
+                  )
+                : "";
+
         onLaunch({
             name: name.trim(),
             url: normalizedUrl,
-            ...(roomUrl.trim() ? { roomUrl: normalizedRoomUrl } : {}),
-            ...(roomCode.trim() ? { roomCode: roomCode.trim() } : {}),
+            ...(roomUrl.trim()
+                ? { roomUrl: normalizedRoomUrl }
+                : templatedRoomUrl
+                  ? { roomUrl: templatedRoomUrl }
+                  : {}),
+            ...(code ? { roomCode: code } : {}),
         });
     };
 

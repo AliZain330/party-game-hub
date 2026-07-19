@@ -20,7 +20,7 @@ const game: ServerGame = {
         more people write.`,
     displayUrlText: "just1.herokuapp.com",
     displayUrlHref: "https://just1.herokuapp.com/",
-    category: ["easy"],
+    category: ["words", "easy"],
     players: "1+",
     showOn: [RocketcrabMode.MAIN, RocketcrabMode.KIDS],
     guideId: "justone",

@@ -23,7 +23,7 @@ const game: ServerGame = {
         "https://i.imgur.com/OtRqoy5.jpg",
         "https://i.imgur.com/DPCalID.jpg",
     ],
-    category: ["easy"],
+    category: ["words", "easy"],
     players: "4+",
     showOn: [RocketcrabMode.MAIN, RocketcrabMode.KIDS],
     connectToGame: async () => {
