@@ -9,6 +9,10 @@ const game: ServerGame = {
     id: "undercover",
     name: "Undercover (Imposter)",
     author: "antebrl",
+    integrationCredit: {
+        name: "Ali Zain",
+        link: "https://github.com/AliZain330",
+    },
     basedOn: {
         game: "Undercover / Mr. White",
         link: "https://github.com/antebrl/undercover-word-game",

@@ -5,6 +5,10 @@ const game: ServerGame = {
     id: "playtaboo",
     name: "Taboo",
     author: "playtaboo.com",
+    integrationCredit: {
+        name: "Ali Zain",
+        link: "https://github.com/AliZain330",
+    },
     basedOn: {
         game: "Taboo",
         author: "Brian Hersch",

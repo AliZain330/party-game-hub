@@ -32,6 +32,30 @@ const GameInfo = ({ game }: GameInfoProps): JSX.Element => (
             )}{" "}
             {game.author}
         </div>
+        {game.integrationCredit && (
+            <div className="info">
+                <span className="emoji">🔗</span>{" "}
+                {game.integrationCredit.improved ? (
+                    "Integration improved by "
+                ) : (
+                    <span>
+                        Integrated into <span className="emoji">🚀</span>
+                        <span className="emoji">🦀</span> by{" "}
+                    </span>
+                )}
+                {game.integrationCredit.link ? (
+                    <a
+                        href={game.integrationCredit.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        {game.integrationCredit.name}
+                    </a>
+                ) : (
+                    game.integrationCredit.name
+                )}
+            </div>
+        )}
         <div className="info">
             <span className="emoji">🔗</span>{" "}
             <a

@@ -5,6 +5,10 @@ const game: ServerGame = {
     id: "votemostlikely",
     name: "Who's Most Likely To",
     author: "votemostlikely.com",
+    integrationCredit: {
+        name: "Ali Zain",
+        link: "https://github.com/AliZain330",
+    },
     description: `The classic party question game, synchronized on
         everyone's phones: a "Who's most likely to..." question appears,
         everyone secretly votes for a player, and the results are

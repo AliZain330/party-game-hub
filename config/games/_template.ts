@@ -13,6 +13,13 @@ const game: ServerGame = {
     name: "Cool Game Online", // required
     author: "John Doe", // required
 
+    // credit a separate contributor for the Rocketcrab integration without
+    // replacing the game author's credit
+    integrationCredit: {
+        name: "Jane Doe",
+        link: "https://github.com/janedoe", // optional
+    }, // optional
+
     // please include this if your game is based off another game
     basedOn: {
         game: "Cool Game",
