@@ -13,6 +13,7 @@ const game: ServerGame = {
     displayUrlHref: "https://votemostlikely.com/",
     category: ["social", "easy"],
     players: "3-12",
+    featured: true,
     showOn: [RocketcrabMode.MAIN],
     minPlayers: 3,
     maxPlayers: 12,

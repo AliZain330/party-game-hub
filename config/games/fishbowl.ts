@@ -25,6 +25,7 @@ const game: ServerGame = {
     ],
     category: ["words", "easy"],
     players: "4+",
+    featured: true,
     showOn: [RocketcrabMode.MAIN, RocketcrabMode.KIDS],
     connectToGame: async () => {
         const newGameUrl = "https://fishbowl-graphql.onrender.com/v1/graphql";

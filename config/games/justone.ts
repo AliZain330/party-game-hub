@@ -22,6 +22,7 @@ const game: ServerGame = {
     displayUrlHref: "https://just1.herokuapp.com/",
     category: ["words", "easy"],
     players: "1+",
+    featured: true,
     showOn: [RocketcrabMode.MAIN, RocketcrabMode.KIDS],
     guideId: "justone",
     pictures: [

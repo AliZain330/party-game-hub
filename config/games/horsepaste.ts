@@ -29,6 +29,7 @@ const game: ServerGame = {
     guideId: "codenames",
     category: ["words", "medium"],
     players: "4-12",
+    featured: true,
     showOn: [RocketcrabMode.MAIN],
     minPlayers: 4,
     integration: GameIntegration.INTEGRATED,

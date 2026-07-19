@@ -41,6 +41,7 @@ const drawphone: ServerGame = {
     ],
     category: ["drawing", "easy"],
     players: "1+",
+    featured: true,
     showOn: [RocketcrabMode.MAIN],
     minPlayers: 1,
     maxPlayers: Infinity,

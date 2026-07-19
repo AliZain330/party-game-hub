@@ -40,6 +40,7 @@ const games: Array<ServerGame> = [
         category: ["trivia", "easy"],
         players: "2-50",
         minPlayers: 2,
+        featured: true,
     }),
     gameTemplate({
         id: "jklm-bombparty",

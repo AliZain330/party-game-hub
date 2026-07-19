@@ -25,6 +25,7 @@ const game: ServerGame = {
     displayUrlHref: "https://undercover.localplayer.dev/",
     category: ["deduction", "easy"],
     players: "4-12",
+    featured: true,
     showOn: [RocketcrabMode.MAIN, RocketcrabMode.KIDS],
     minPlayers: 4,
     integration: GameIntegration.DIRECT_LINK,

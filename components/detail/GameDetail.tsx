@@ -6,6 +6,7 @@ import GameDescription from "./GameDescription";
 import GameBadges from "./GameBadges";
 import GamePictures from "./GamePictures";
 import GameGuide from "./GameGuide";
+import FavoriteButton from "./FavoriteButton";
 
 const GameDetail = ({
     game,
@@ -15,6 +16,9 @@ const GameDetail = ({
     <div className="text-center">
         <div style={{ fontSize: "1.75em", fontWeight: "bold" }}>
             {game.name}
+        </div>
+        <div className="my-2 flex justify-center">
+            <FavoriteButton gameId={game.id} />
         </div>
         <Tabs>
             <Tab title="Info">

@@ -413,6 +413,7 @@ const GameLayout = ({
                         }}
                         backToLabel="game"
                         isHost={isHost}
+                        playerCount={playerList.length}
                     />
                 </div>
             )}

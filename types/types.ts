@@ -92,6 +92,7 @@ export type ClientGame = {
     // connectToGame flow); other levels launch via the external launcher.
     integration?: GameIntegration;
     status?: GameStatusFlag; // omitted means available
+    featured?: boolean; // shown in the ⭐ Featured group at the top
     gameUrl?: string; // site players open, for non-integrated games
     needsRoomUrl?: boolean; // host must paste a room link (DIRECT_LINK)
     needsRoomCode?: boolean; // host must enter a room code (ROOM_CODE)
