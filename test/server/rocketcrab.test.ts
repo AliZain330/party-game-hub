@@ -779,6 +779,71 @@ describe("server/rocketcrab.ts", () => {
         expect(mockParty.gameState.externalGame).toBeUndefined();
     });
 
+    // the "everyone left to play an external game and their phones killed
+    // the tab" scenario: all players drop, the empty party is deleted, then
+    // everyone returns via their lastPartyState cookie and ends up in the
+    // same party with the same ids, the same host, and the game running.
+    it("full party recovers after all players disconnect", () => {
+        const rocketcrab = generateMocketCrab({});
+        const party = newParty({ rocketcrab });
+
+        const players = [];
+        for (let i = 0; i < 8; i++) {
+            players.push(addPlayer("name" + i, {} as Socket, party));
+        }
+
+        startExternalGame(
+            { name: "Cool Game", url: "https://coolgame.com", roomCode: "xy" },
+            party,
+        );
+
+        // what each player's client would have saved in its cookie
+        const cookieStates = players.map((player) => ({
+            ...getJsonParty(party),
+            me: { id: player.id, name: player.name, isHost: player.isHost },
+        }));
+
+        // everyone disconnects; the empty party is deleted
+        [...party.playerList].forEach((player) => {
+            removePlayer(player, party);
+            deletePartyIfEmpty(party, rocketcrab.partyList);
+        });
+        expect(rocketcrab.partyList.length).toBe(0);
+
+        // a non-host player returns first and recreates the party
+        const recreated = reconnectToParty(cookieStates[3], rocketcrab);
+        expect(recreated.uuid).toBe(party.uuid);
+        expect(recreated.code).toBe(party.code);
+        expect(recreated.status).toBe(PartyStatus.ingame);
+        expect(recreated.gameState.externalGame.name).toBe("Cool Game");
+
+        const returned3 = addPlayer(
+            cookieStates[3].me.name,
+            {} as Socket,
+            recreated,
+            cookieStates[3].me.id,
+        );
+        expect(returned3.id).toBe(3);
+        // player 3 is host for now because the real host isn't back yet
+        expect(returned3.isHost).toBe(true);
+
+        // the original host returns and gets host back
+        const returnedHost = addPlayer(
+            cookieStates[0].me.name,
+            {} as Socket,
+            recreated,
+            cookieStates[0].me.id,
+        );
+        expect(returnedHost.id).toBe(0);
+        expect(returnedHost.isHost).toBe(true);
+        expect(returned3.isHost).toBe(false);
+
+        // remaining players rejoin the party by code like a normal join
+        expect(getPartyByCode(party.code, rocketcrab.partyList)).toBe(
+            recreated,
+        );
+    });
+
     it("exitGame clears an external game", () => {
         const mockParty = generateMockParty({});
         startExternalGame(
